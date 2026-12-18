@@ -1,9 +1,9 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// Project site: https://diska432.github.io/portfolio/
+// User site: https://diska432.github.io/
 export default defineConfig({
   site: 'https://diska432.github.io',
-  base: '/portfolio',
+  base: '/',
   trailingSlash: 'always',
 });
