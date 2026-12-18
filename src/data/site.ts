@@ -6,7 +6,7 @@ export const site = {
   role: 'Software Engineer',
   email: 'idauleto@uwaterloo.ca',
   description:
-    'Software engineer at DraftAid (YC W24) and a computer science student at the University of Waterloo. Seeking full-time roles for 2027.',
+    'Software engineer. Most recently at Google on voice-agent evaluation, after Cimento AI and DraftAid. University of Waterloo CS, seeking full-time roles for 2027.',
   url: 'https://diska432.github.io/portfolio/',
   availability: 'Seeking full-time roles for 2027',
   resume: `${withSlash}Resume.pdf`,

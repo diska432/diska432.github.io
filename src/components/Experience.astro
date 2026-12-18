@@ -7,40 +7,32 @@ const roles = (await getCollection("experience")).sort((a, b) => a.data.order - 
 
 <section class="block" id="experience" data-sheet="02" data-sheet-name="02 Experience">
   <header class="block-head">
-    <p class="index">02</p>
-    <div>
-      <p class="kicker">Revision history</p>
-      <h2 data-reveal>Experience</h2>
-    </div>
+    <h2 data-reveal>Experience</h2>
   </header>
-  <ol class="revs">
+  <ol class="jobs">
     {
-      roles.map((role, index) => (
-        <li class="rev">
-          <details open={index === 0}>
-            <summary>
-              <span class="rev-id">{role.data.rev}</span>
-              <span class="rev-dates">{role.data.dates}</span>
-              <span class="rev-company">
-                {role.data.company}
-                {role.data.badge && <span class="badge">{role.data.badge}</span>}
-              </span>
-              <span class="rev-role">{role.data.role}</span>
-              <span class="rev-affordance" aria-hidden="true"></span>
-            </summary>
-            <p class="rev-meta">
+      roles.map((role) => (
+        <li class="job">
+          <div class="job-top">
+            <h3>
               <a href={role.data.companyUrl} target="_blank" rel="noreferrer">
                 {role.data.company}
                 <span class="sr-only"> (opens in a new tab)</span>
               </a>
-              <span>{role.data.location}</span>
-            </p>
-            <ul class="rev-notes">
-              {role.data.highlights.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
-          </details>
+              {role.data.badge && <span class="badge">{role.data.badge}</span>}
+            </h3>
+            <p class="job-dates">{role.data.dates}</p>
+          </div>
+          <p class="job-role">
+            {role.data.role}
+            <span aria-hidden="true"> · </span>
+            {role.data.location}
+          </p>
+          <ul>
+            {role.data.highlights.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
         </li>
       ))
     }
@@ -50,7 +42,6 @@ const roles = (await getCollection("experience")).sort((a, b) => a.data.order - 
     <span>{site.education.school} · {site.education.credential} · {site.education.years}</span>
   </p>
   <div class="bom">
-    <p class="kicker">Bill of materials</p>
     <h3>Skills</h3>
     <dl class="materials">
       {

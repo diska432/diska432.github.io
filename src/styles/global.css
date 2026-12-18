@@ -11,25 +11,13 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  padding: calc(var(--frame) + 0.65rem) 1.15rem 6.75rem;
   color: var(--ink);
   background-color: var(--paper);
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 48px 48px;
-  background-attachment: fixed;
   font-family: var(--font-body);
   font-size: 1.0625rem;
   font-weight: 430;
   line-height: 1.6;
   text-rendering: optimizeLegibility;
-}
-
-@media (min-width: 900px) {
-  body {
-    padding: calc(var(--frame) + 0.85rem) calc(18.75rem + 2rem) 2.75rem 3.4rem;
-  }
 }
 
 img {
@@ -98,8 +86,68 @@ a {
 }
 
 main {
-  max-width: 1120px;
+  width: min(1040px, calc(100% - 2.5rem));
+  margin-inline: auto;
+  padding-bottom: 4rem;
   container-type: inline-size;
+}
+
+.topnav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding: 0.85rem max(1.25rem, calc((100% - 1040px) / 2));
+  background: color-mix(in oklab, var(--paper) 92%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.topnav nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.35rem 1rem;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-weight: 620;
+  font-size: 1.05rem;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.topnav nav a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.92rem;
+  text-decoration: none;
+}
+
+.topnav nav a[aria-current="location"] {
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+  text-decoration-thickness: 1px;
+}
+
+.theme-toggle {
+  min-height: 44px;
+  padding: 0 0.2rem;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
 }
 
 main:focus {
@@ -155,8 +203,8 @@ main:focus {
 
 .block {
   position: relative;
-  padding-block: clamp(4.25rem, 9vw, 7rem);
-  scroll-margin-top: 1.25rem;
+  padding-block: clamp(3.5rem, 8vw, 5.5rem);
+  scroll-margin-top: 4.5rem;
 }
 
 .block-head {
@@ -173,10 +221,7 @@ main:focus {
 
 @media (min-width: 1100px) {
   .index {
-    position: absolute;
-    top: clamp(4.25rem, 9vw, 7rem);
-    right: calc(100% + 0.85rem);
-    margin: 0;
+    margin: 0 0 0.35rem;
   }
 }
 
@@ -325,12 +370,12 @@ html[data-animate] [data-reveal].is-in {
 }
 
 .name {
-  margin: 0;
-  font-size: clamp(2.6rem, 9.4cqi, 7.15rem);
-  font-stretch: 118%;
-  font-weight: 650;
-  letter-spacing: -0.045em;
-  line-height: 0.84;
+  margin: 0.35rem 0 0;
+  font-size: clamp(2.75rem, 7vw, 4.75rem);
+  font-stretch: 108%;
+  font-weight: 640;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
 }
 
 .name-line {
@@ -409,6 +454,86 @@ html[data-animate] .pen-path-2 {
   flex-wrap: wrap;
   gap: 0.75rem;
   margin-top: 1.15rem;
+}
+
+.jobs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.job-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem 1.5rem;
+}
+
+.job h3 {
+  margin: 0;
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+}
+
+.job h3 a {
+  text-decoration: none;
+}
+
+.job h3 a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+
+.job-dates,
+.job-role {
+  margin: 0;
+  color: var(--muted);
+}
+
+.job-dates {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.job-role {
+  margin-top: 0.3rem;
+}
+
+.job ul {
+  list-style: none;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  max-width: 68ch;
+}
+
+.job li {
+  position: relative;
+  margin-top: 0.65rem;
+  padding-left: 1rem;
+}
+
+.job li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 0.45rem;
+  height: 1px;
+  background: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .job-top {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .job-dates {
+    white-space: normal;
+  }
 }
 
 .revs {

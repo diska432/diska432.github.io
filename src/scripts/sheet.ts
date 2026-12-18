@@ -1,5 +1,4 @@
 const root = document.documentElement;
-const mobileQuery = window.matchMedia("(max-width: 899px)");
 const animate = root.dataset.animate === "true";
 
 function initReveals() {
@@ -30,10 +29,9 @@ function initReveals() {
 }
 
 function initSheet() {
-  const labels = document.querySelectorAll<HTMLElement>("[data-sheet-label]");
   const links = document.querySelectorAll<HTMLAnchorElement>("[data-sheet-link]");
   const sections = document.querySelectorAll<HTMLElement>("[data-sheet]");
-  if (!labels.length || !("IntersectionObserver" in window)) return;
+  if (!links.length || !("IntersectionObserver" in window)) return;
 
   const observer = new IntersectionObserver(
     (entries) => {
@@ -41,10 +39,7 @@ function initSheet() {
         .filter((entry) => entry.isIntersecting)
         .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
       if (!visible) return;
-      const section = visible.target as HTMLElement;
-      const name = section.dataset.sheetName;
-      const id = section.dataset.sheet;
-      if (name) labels.forEach((label) => (label.textContent = name));
+      const id = (visible.target as HTMLElement).dataset.sheet;
       links.forEach((link) => {
         if (link.dataset.sheetLink === id) link.setAttribute("aria-current", "location");
         else link.removeAttribute("aria-current");
@@ -99,47 +94,6 @@ function initCopy() {
   });
 }
 
-function initMenu() {
-  const nav = document.querySelector<HTMLElement>("[data-titleblock]");
-  const toggle = document.querySelector<HTMLButtonElement>("[data-titleblock-toggle]");
-  if (!nav || !toggle) return;
-
-  const sync = () => {
-    const open = nav.dataset.open === "true";
-    toggle.setAttribute("aria-expanded", String(open));
-    if (mobileQuery.matches && !open) nav.setAttribute("inert", "");
-    else nav.removeAttribute("inert");
-  };
-
-  const setOpen = (open: boolean) => {
-    nav.dataset.open = open ? "true" : "false";
-    sync();
-  };
-
-  toggle.addEventListener("click", () => setOpen(nav.dataset.open !== "true"));
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") setOpen(false);
-  });
-
-  nav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      if (mobileQuery.matches) setOpen(false);
-    });
-  });
-
-  document.addEventListener("pointerdown", (event) => {
-    if (!mobileQuery.matches || nav.dataset.open !== "true") return;
-    const target = event.target;
-    if (!(target instanceof Node)) return;
-    if (nav.contains(target) || toggle.contains(target)) return;
-    setOpen(false);
-  });
-
-  mobileQuery.addEventListener("change", sync);
-  sync();
-}
-
 function initTheme() {
   const button = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
   const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
@@ -164,5 +118,4 @@ initReveals();
 initSheet();
 initMagnetic();
 initCopy();
-initMenu();
 initTheme();
