@@ -1,0 +1,37 @@
+---
+import DimensionLine from "./DimensionLine.astro";
+import { site } from "../data/site";
+---
+
+<section class="hero" id="intro" data-sheet="01" data-sheet-name="01 Intro">
+  <p class="eyebrow">
+    <span>Software engineer</span>
+    <span class="status"><span class="status-dot" aria-hidden="true"></span>Available · 2027</span>
+  </p>
+  <div class="plotter">
+    <h1 class="name">
+      <span class="name-line">Iskander</span>
+      <span class="name-line">Dauletov</span>
+    </h1>
+    <svg class="pen-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path class="pen-path" pathLength="1" d="M0 18 H100"></path>
+      <path class="pen-path pen-path-2" pathLength="1" d="M0 68 H100"></path>
+    </svg>
+  </div>
+  <div class="hero-grid">
+    <div>
+      <DimensionLine label="DraftAid · YC W24" width="16.5rem" />
+      <DimensionLine label="UWaterloo CS '27" width="13rem" />
+    </div>
+    <div>
+      <p class="lede">
+        At <a href={site.links.draftaid}>DraftAid</a> (YC W24) I write the C# that turns 3D CAD models into 2D drawings.
+        What took an hour now takes about 30 seconds.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" data-magnetic href="#connect">Get in touch</a>
+        <a class="btn btn-ghost" href={site.resume}>Résumé</a>
+      </div>
+    </div>
+  </div>
+</section>

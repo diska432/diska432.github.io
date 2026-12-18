@@ -1,0 +1,35 @@
+---
+import { Image } from "astro:assets";
+import portrait from "../assets/portrait.jpg";
+import { site } from "../data/site";
+---
+
+<section class="block" id="beyond" data-sheet="04" data-sheet-name="04 Beyond">
+  <header class="block-head">
+    <p class="index">04</p>
+    <div>
+      <p class="kicker">Off the clock</p>
+      <h2 data-reveal>Beyond the work</h2>
+    </div>
+  </header>
+  <div class="beyond-grid">
+    <div class="portrait-wrap">
+      <div class="portrait-frame">
+        <Image
+          src={portrait}
+          alt="Portrait of Iskander Dauletov."
+          widths={[320, 640]}
+          sizes="(min-width: 1100px) 256px, 70vw"
+          loading="lazy"
+        />
+      </div>
+      <p class="portrait-cap">Portrait · Almaty</p>
+    </div>
+    <div>
+      <p class="beyond-copy">When I’m not writing software, I’m climbing or at the gym.</p>
+      <ul class="now">
+        {site.now.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>

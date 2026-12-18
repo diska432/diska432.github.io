@@ -1,0 +1,36 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+  index: number;
+}
+const { project, index } = Astro.props;
+---
+
+<a
+  class="project"
+  data-treatment={project.data.treatment}
+  href={project.data.url}
+  target="_blank"
+  rel="noreferrer"
+>
+  <div class="plate">
+    <Image
+      src={project.data.cover}
+      alt={project.data.coverAlt}
+      widths={[320, 640]}
+      sizes="(min-width: 900px) 260px, 50vw"
+      loading={index === 0 ? "eager" : "lazy"}
+    />
+  </div>
+  <div class="project-body">
+    <h3>{project.data.title}</h3>
+    <p>{project.data.summary}</p>
+    <ul class="stack">
+      {project.data.stack.map((item) => <li>{item}</li>)}
+    </ul>
+  </div>
+  <span class="sr-only"> (opens in a new tab)</span>
+</a>

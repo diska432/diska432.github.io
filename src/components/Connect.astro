@@ -1,0 +1,44 @@
+---
+import Icon from "./Icon.astro";
+import { site } from "../data/site";
+---
+
+<section class="block" id="connect" data-sheet="05" data-sheet-name="05 Connect">
+  <header class="block-head">
+    <p class="index">05</p>
+    <div>
+      <p class="kicker">Correspondence</p>
+      <h2 data-reveal>Connect</h2>
+    </div>
+  </header>
+  <p class="lede">{site.availability}.</p>
+  <a class="email" href={`mailto:${site.email}`}>{site.email}</a>
+  <div>
+    <button class="btn btn-ghost copy" type="button" data-copy={site.email}>
+      <span class="icon-swap">
+        <Icon name="copy" class="icon icon-copy" />
+        <Icon name="check" class="icon icon-check" />
+      </span>
+      <span data-copy-label>Copy email</span>
+      <span class="sr-only" data-copy-status role="status"></span>
+    </button>
+  </div>
+  <ul class="channels">
+    <li>
+      <span>LinkedIn</span>
+      <a href={site.links.linkedin} target="_blank" rel="noreferrer">
+        iskander-dauletov<span class="sr-only"> (opens in a new tab)</span>
+      </a>
+    </li>
+    <li>
+      <span>GitHub</span>
+      <a href={site.links.github} target="_blank" rel="noreferrer">
+        diska432<span class="sr-only"> (opens in a new tab)</span>
+      </a>
+    </li>
+    <li>
+      <span>Résumé</span>
+      <a href={site.resume}>PDF</a>
+    </li>
+  </ul>
+</section>

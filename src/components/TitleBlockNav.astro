@@ -1,0 +1,51 @@
+---
+const sheets = [
+  { id: "01", href: "#intro", label: "Intro" },
+  { id: "02", href: "#experience", label: "Experience" },
+  { id: "03", href: "#projects", label: "Projects" },
+  { id: "05", href: "#connect", label: "Connect" },
+];
+---
+
+<div class="dock">
+  <button
+    class="dock-toggle"
+    type="button"
+    data-titleblock-toggle
+    aria-expanded="false"
+    aria-controls="titleblock"
+  >
+    <span class="kicker">Sheet</span>
+    <span data-sheet-label>01 Intro</span>
+  </button>
+  <nav id="titleblock" class="titleblock" data-titleblock data-open="false" aria-label="Sheet">
+    <div class="titleblock-inner">
+      <dl class="meta">
+        <dt>Drawn by</dt>
+        <dd>I. Dauletov</dd>
+        <dt>Sheet</dt>
+        <dd data-sheet-label>01 Intro</dd>
+        <dt>Rev</dt>
+        <dd>A</dd>
+        <dt>Date</dt>
+        <dd>Dec 2026</dd>
+      </dl>
+      <ol class="sheets">
+        {
+          sheets.map((sheet) => (
+            <li>
+              <a href={sheet.href} data-sheet-link={sheet.id} aria-current={sheet.id === "01" ? "location" : undefined}>
+                <span>{sheet.id}</span>
+                {sheet.label}
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+      <button class="theme" type="button" data-theme-toggle aria-pressed="false">
+        <span class="when-light">Light</span>
+        <span class="when-dark">Dark</span>
+      </button>
+    </div>
+  </nav>
+</div>
