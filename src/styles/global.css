@@ -138,16 +138,21 @@ main {
 }
 
 .theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
   min-height: 44px;
-  padding: 0 0.2rem;
+  padding: 0;
   border: 0;
   background: transparent;
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  color: var(--ink);
   cursor: pointer;
+}
+
+.theme-toggle .icon {
+  width: 1.15rem;
+  height: 1.15rem;
 }
 
 main:focus {
@@ -1145,6 +1150,10 @@ html[data-animate] .pen-path-2 {
   cursor: pointer;
 }
 
+.when-light {
+  display: inline-flex;
+}
+
 .when-dark {
   display: none;
 }
@@ -1154,7 +1163,7 @@ html[data-animate] .pen-path-2 {
 }
 
 :root[data-theme="dark"] .when-dark {
-  display: inline;
+  display: inline-flex;
 }
 
 @keyframes plot {

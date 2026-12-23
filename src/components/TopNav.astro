@@ -1,4 +1,6 @@
 ---
+import Icon from "./Icon.astro";
+
 const links = [
   { id: "02", href: "#experience", label: "Experience" },
   { id: "03", href: "#projects", label: "Projects" },
@@ -16,9 +18,9 @@ const links = [
         </a>
       ))
     }
-    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
-      <span class="when-light">Light</span>
-      <span class="when-dark">Dark</span>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
+      <span class="when-light"><Icon name="moon" /></span>
+      <span class="when-dark"><Icon name="sun" /></span>
     </button>
   </nav>
 </header>

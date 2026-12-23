@@ -100,6 +100,7 @@ function initTheme() {
   const paint = (theme: string) => {
     root.dataset.theme = theme;
     button?.setAttribute("aria-pressed", String(theme === "dark"));
+    button?.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
     if (themeColor) themeColor.content = theme === "dark" ? "#0A0A0A" : "#FAFAF8";
   };
   paint(root.dataset.theme === "dark" ? "dark" : "light");
