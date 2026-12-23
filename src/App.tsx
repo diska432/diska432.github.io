@@ -1,4 +1,3 @@
-import { BeyondCode } from "./components/BeyondCode";
 import { Connect } from "./components/Connect";
 import { Experience } from "./components/Experience";
 import { Hero } from "./components/Hero";
@@ -16,7 +15,6 @@ export function App() {
         <Hero />
         <Experience />
         <Projects />
-        <BeyondCode />
         <Connect />
       </main>
     </>

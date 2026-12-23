@@ -7,6 +7,8 @@
   --line: color-mix(in oklab, var(--ink) 12%, transparent);
   --grid: color-mix(in oklab, var(--ink) 4%, transparent);
   --surface: color-mix(in oklab, var(--ink) 2%, transparent);
+  --stamp-paper: #fafaf8;
+  --stamp-line: color-mix(in oklab, #1a1a1a 16%, transparent);
   --font-display: "Archivo Variable", "Arial Narrow", sans-serif;
   --font-body: "IBM Plex Sans Variable", "IBM Plex Sans", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;

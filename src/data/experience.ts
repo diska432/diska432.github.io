@@ -1,3 +1,5 @@
+import { companyLogos } from "./companyLogos";
+
 export type Role = {
   id: string;
   rev: string;
@@ -8,7 +10,8 @@ export type Role = {
   color?: string;
   wordmark?: "google";
   badge?: string;
-  location: string;
+  logo: string;
+  logoScale?: number;
   dates: string;
   highlights: string[];
 };
@@ -22,7 +25,8 @@ export const experience: Role[] = [
     company: "Google",
     companyUrl: "https://about.google/",
     wordmark: "google" as const,
-    location: "Waterloo, ON",
+    logo: companyLogos.google,
+    logoScale: 0.78,
     dates: "May 2026 – Aug 2026",
     highlights: [
       "Developed core evaluation tooling, including agent skills and a harness, for state-of-the-art voice agents on the Applied AI FDE team, cutting manual engineering and QA effort by 60%.",
@@ -38,7 +42,8 @@ export const experience: Role[] = [
     company: "Cimento AI",
     companyUrl: "https://cimento.ai/",
     color: "#F97316",
-    location: "Salt Lake City, UT",
+    logo: companyLogos.cimento,
+    logoScale: 0.82,
     dates: "Jan 2026 – Apr 2026",
     highlights: [
       "Built a high-throughput multimodal generation engine in Go on the request path, generating 1K+ cybersecurity training assets concurrently.",
@@ -54,7 +59,8 @@ export const experience: Role[] = [
     companyUrl: "https://draftaid.io/",
     color: "#2563EB",
     badge: "YC W24",
-    location: "San Francisco, CA",
+    logo: companyLogos.draftaid,
+    logoScale: 0.8,
     dates: "May 2025 – Present",
     highlights: [
       "Implemented C# algorithms that render 2D drawings of 3D parts for 1M+ CAD models, cutting generation from 1 hour to 30 seconds in Inventor and SolidWorks.",
@@ -70,7 +76,8 @@ export const experience: Role[] = [
     company: "Descartes Systems Group",
     companyUrl: "https://www.descartes.com/home",
     color: "#134169",
-    location: "Waterloo, ON",
+    logo: companyLogos.descartes,
+    logoScale: 0.72,
     dates: "Sep 2024 – Dec 2024",
     highlights: [
       "Optimized C# search so people can narrow results with finer criteria across 1,000+ pages.",
@@ -87,7 +94,8 @@ export const experience: Role[] = [
     companyUrl: "https://www.feroot.com/",
     color: "#420BAE",
     badge: "YC W21",
-    location: "Toronto, ON",
+    logo: companyLogos.feroot,
+    logoScale: 0.84,
     dates: "Jan 2024 – Apr 2024",
     highlights: [
       "Built a configuration manager for registration, authentication, and token reconfiguration, talking to a scanner that checks PCI-DSS 4.0, HIPAA, CCPA, and SOC 2.",
@@ -103,7 +111,8 @@ export const experience: Role[] = [
     company: "Manulife",
     companyUrl: "https://www.manulife.com/ca/en/about-us/who-we-are",
     color: "#00A758",
-    location: "Waterloo, ON",
+    logo: companyLogos.manulife,
+    logoScale: 0.74,
     dates: "May 2023 – Aug 2023",
     highlights: [
       "Automated a 250GB+ move from SFTP to S3 to Google Drive with rclone and EC2, from 70 hours down to 5.",
@@ -119,7 +128,8 @@ export const experience: Role[] = [
     company: "Smartnet",
     companyUrl: "https://https://smartnet.kz/en.kz/",
     color: "#61B021",
-    location: "Toronto, ON",
+    logo: companyLogos.smartnet,
+    logoScale: 0.8,
     dates: "Jun 2022 – Aug 2022",
     highlights: [
       "Wrote a Python graph algorithm for shortest delivery paths on an NP-hard routing problem.",

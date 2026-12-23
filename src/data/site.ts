@@ -21,7 +21,6 @@ export const site = {
     github: 'https://github.com/diska432',
     draftaid: 'https://draftaid.io/',
   },
-  now: ['Climbing', 'The gym'],
   materials: [
     {
       group: 'Languages',

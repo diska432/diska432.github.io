@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { experience } from "../data/experience";
 import { site } from "../data/site";
 import { cx } from "../lib/cx";
+import { CompanyMark } from "./CompanyMark";
 import { GoogleWordmark } from "./GoogleWordmark";
 
 export function Experience() {
@@ -25,23 +26,26 @@ export function Experience() {
                   rel="noreferrer"
                   style={role.color ? ({ "--company-color": role.color } as CSSProperties) : undefined}
                 >
-                  {role.wordmark === "google" ? <GoogleWordmark /> : role.company}
+                  <span className="company-name">
+                    {role.wordmark === "google" ? <GoogleWordmark /> : role.company}
+                  </span>
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
                 {role.badge && <span className="badge">{role.badge}</span>}
               </h3>
               <p className="job-dates">{role.dates}</p>
             </div>
-            <p className="job-role">
-              {role.role}
-              <span aria-hidden="true"> · </span>
-              {role.location}
-            </p>
-            <ul>
-              {role.highlights.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
+            <div className="job-detail">
+              <div className="job-copy">
+                <p className="job-role">{role.role}</p>
+                <ul>
+                  {role.highlights.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+              <CompanyMark src={role.logo} scale={role.logoScale} />
+            </div>
           </li>
         ))}
       </ol>

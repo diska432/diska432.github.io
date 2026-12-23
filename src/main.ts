@@ -5,4 +5,5 @@ import "@fontsource/ibm-plex-mono/500.css";
 import "./styles/tokens.css";
 import "./styles/global.css";
 import "./data/images";
+import "./data/companyLogos";
 import "./scripts/sheet";

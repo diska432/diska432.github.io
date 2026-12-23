@@ -3,7 +3,7 @@ import { Icon } from "./Icon";
 const links = [
   { id: "02", href: "#experience", label: "Experience" },
   { id: "03", href: "#projects", label: "Projects" },
-  { id: "05", href: "#connect", label: "Contact" },
+  { id: "04", href: "#connect", label: "Contact" },
 ];
 
 export function TopNav() {

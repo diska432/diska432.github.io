@@ -3,9 +3,9 @@ import { Icon } from "./Icon";
 
 export function Connect() {
   return (
-    <section className="block" id="connect" data-sheet="05" data-sheet-name="05 Connect">
+    <section className="block" id="connect" data-sheet="04" data-sheet-name="04 Connect">
       <header className="block-head">
-        <p className="index">05</p>
+        <p className="index">04</p>
         <div>
           <p className="kicker">Correspondence</p>
           <h2 data-reveal="">Connect</h2>
