@@ -4,6 +4,7 @@ order: 1
 role: Software Engineer
 company: DraftAid
 companyUrl: https://draftaid.io/
+color: "#2563EB"
 badge: YC W24
 location: San Francisco, CA
 dates: May 2025 – Present

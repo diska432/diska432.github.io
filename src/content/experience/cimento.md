@@ -4,6 +4,7 @@ order: -1
 role: Software Engineer
 company: Cimento AI
 companyUrl: https://cimento.ai/
+color: "#F97316"
 location: Salt Lake City, UT
 dates: Jan 2026 – Apr 2026
 highlights:

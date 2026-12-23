@@ -491,6 +491,36 @@ html[data-animate] .pen-path-2 {
   text-underline-offset: 0.12em;
 }
 
+.company-link {
+  color: var(--company-color, var(--ink));
+}
+
+.google-wordmark span:nth-child(1),
+.google-wordmark span:nth-child(4) {
+  color: #4285f4;
+}
+
+.google-wordmark span:nth-child(2),
+.google-wordmark span:nth-child(6) {
+  color: #ea4335;
+}
+
+.google-wordmark span:nth-child(3) {
+  color: #fbbc05;
+}
+
+.google-wordmark span:nth-child(5) {
+  color: #34a853;
+}
+
+:root[data-theme="dark"] .company-descartes {
+  color: #7eb0d6;
+}
+
+:root[data-theme="dark"] .company-feroot {
+  color: #a78bfa;
+}
+
 .job-dates,
 .job-role {
   margin: 0;
@@ -1204,9 +1234,61 @@ html[data-animate] .pen-path-2 {
   }
 }
 
+html[data-transition="theme"]::view-transition-old(root),
+html[data-transition="theme"]::view-transition-new(root) {
+  animation-duration: 220ms;
+  animation-timing-function: ease;
+  mix-blend-mode: normal;
+}
+
+html[data-transition="theme"]::view-transition-old(root) {
+  animation-name: theme-fade-out;
+}
+
+html[data-transition="theme"]::view-transition-new(root) {
+  animation-name: theme-fade-in;
+}
+
+@keyframes theme-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes theme-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-changing,
+  html.theme-changing body,
+  html.theme-changing .topnav,
+  html.theme-changing a,
+  html.theme-changing button,
+  html.theme-changing .company-link {
+    transition:
+      background-color 200ms ease,
+      color 200ms ease,
+      border-color 200ms ease;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  html[data-transition="theme"]::view-transition-old(root),
+  html[data-transition="theme"]::view-transition-new(root) {
+    animation: none;
   }
 
   *,

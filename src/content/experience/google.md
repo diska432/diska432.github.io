@@ -4,6 +4,7 @@ order: -2
 role: Software Engineer
 company: Google
 companyUrl: https://about.google/
+wordmark: google
 location: Waterloo, ON
 dates: May 2026 – Aug 2026
 highlights:

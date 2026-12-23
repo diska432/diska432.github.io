@@ -103,15 +103,33 @@ function initTheme() {
     button?.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
     if (themeColor) themeColor.content = theme === "dark" ? "#0A0A0A" : "#FAFAF8";
   };
-  paint(root.dataset.theme === "dark" ? "dark" : "light");
-  button?.addEventListener("click", () => {
-    const next = root.dataset.theme === "dark" ? "light" : "dark";
-    paint(next);
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const commit = (theme: string) => {
+    paint(theme);
     try {
-      localStorage.setItem("theme", next);
+      localStorage.setItem("theme", theme);
     } catch {
       /* private mode */
     }
+  };
+  paint(root.dataset.theme === "dark" ? "dark" : "light");
+  button?.addEventListener("click", () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    if (reducedMotion.matches) {
+      commit(next);
+      return;
+    }
+    if (typeof document.startViewTransition === "function") {
+      root.dataset.transition = "theme";
+      const transition = document.startViewTransition(() => commit(next));
+      transition.finished.finally(() => {
+        delete root.dataset.transition;
+      });
+      return;
+    }
+    root.classList.add("theme-changing");
+    commit(next);
+    window.setTimeout(() => root.classList.remove("theme-changing"), 220);
   });
 }
 

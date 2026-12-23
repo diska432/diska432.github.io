@@ -10,6 +10,8 @@ const experience = defineCollection({
     role: z.string(),
     company: z.string(),
     companyUrl: z.string().url(),
+    color: z.string().regex(/^#[0-9A-Fa-f]{6}$/).optional(),
+    wordmark: z.literal("google").optional(),
     badge: z.string().optional(),
     location: z.string(),
     dates: z.string(),

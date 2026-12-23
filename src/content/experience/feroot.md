@@ -4,6 +4,7 @@ order: 3
 role: Full Stack Engineer
 company: Feroot Security
 companyUrl: https://www.feroot.com/
+color: "#420BAE"
 badge: YC W21
 location: Toronto, ON
 dates: Jan 2024 – Apr 2024

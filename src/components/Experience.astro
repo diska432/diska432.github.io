@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import GoogleWordmark from "./GoogleWordmark.astro";
 import { site } from "../data/site";
 
 const roles = (await getCollection("experience")).sort((a, b) => a.data.order - b.data.order);
@@ -15,8 +16,20 @@ const roles = (await getCollection("experience")).sort((a, b) => a.data.order - 
         <li class="job">
           <div class="job-top">
             <h3>
-              <a href={role.data.companyUrl} target="_blank" rel="noreferrer">
-                {role.data.company}
+              <a
+                class:list={[
+                  "company-link",
+                  {
+                    "company-descartes": role.id === "descartes",
+                    "company-feroot": role.id === "feroot",
+                  },
+                ]}
+                href={role.data.companyUrl}
+                target="_blank"
+                rel="noreferrer"
+                style={role.data.color ? `--company-color: ${role.data.color}` : undefined}
+              >
+                {role.data.wordmark === "google" ? <GoogleWordmark /> : role.data.company}
                 <span class="sr-only"> (opens in a new tab)</span>
               </a>
               {role.data.badge && <span class="badge">{role.data.badge}</span>}

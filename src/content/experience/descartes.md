@@ -4,6 +4,7 @@ order: 2
 role: Backend Developer
 company: Descartes Systems Group
 companyUrl: https://www.descartes.com/home
+color: "#134169"
 location: Waterloo, ON
 dates: Sep 2024 – Dec 2024
 highlights:
