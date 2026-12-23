@@ -2,7 +2,6 @@
   --ink: #1a1a1a;
   --paper: #fafaf8;
   --sheet: var(--paper);
-  --accent: #059669;
   --muted: color-mix(in oklab, var(--ink) 68%, var(--paper));
   --line: color-mix(in oklab, var(--ink) 12%, transparent);
   --grid: color-mix(in oklab, var(--ink) 4%, transparent);
@@ -20,6 +19,5 @@
 :root[data-theme="dark"] {
   --ink: #e6e6e6;
   --paper: #0a0a0a;
-  --accent: #34d399;
   color-scheme: dark;
 }

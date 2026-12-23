@@ -5,11 +5,7 @@ export function Projects() {
   return (
     <section className="block" id="projects" data-sheet="03" data-sheet-name="03 Projects">
       <header className="block-head">
-        <p className="index">03</p>
-        <div>
-          <p className="kicker">Selected work</p>
-          <h2 data-reveal="">Projects</h2>
-        </div>
+        <h2 data-reveal="">Projects</h2>
       </header>
       <div className="project-wrap">
         <div className="projects">

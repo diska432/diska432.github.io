@@ -21,20 +21,6 @@ export const site = {
     github: 'https://github.com/diska432',
     draftaid: 'https://draftaid.io/',
   },
-  materials: [
-    {
-      group: 'Languages',
-      items: ['Python', 'C', 'C++', 'C#', 'TypeScript', 'JavaScript', 'Java', 'Rust', 'SQL'],
-    },
-    {
-      group: 'Stack',
-      items: ['.NET', 'Node.js', 'React', 'AWS', 'Docker', 'PostgreSQL', 'Redis', 'Jest'],
-    },
-    {
-      group: 'Focus',
-      items: ['Full-stack', 'Testing', 'ETL', 'Relational data'],
-    },
-  ],
 } as const;
 
 export const person = {

@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
 import { experience } from "../data/experience";
-import { site } from "../data/site";
 import { cx } from "../lib/cx";
 import { CompanyMark } from "./CompanyMark";
 import { GoogleWordmark } from "./GoogleWordmark";
@@ -49,29 +48,6 @@ export function Experience() {
           </li>
         ))}
       </ol>
-      <p className="edu">
-        <span className="kicker">Education</span>
-        <span>
-          {site.education.school} · {site.education.credential} · {site.education.years}
-        </span>
-      </p>
-      <div className="bom">
-        <h3>Skills</h3>
-        <dl className="materials">
-          {site.materials.map((group) => (
-            <div key={group.group}>
-              <dt>{group.group}</dt>
-              <dd>
-                <ul>
-                  {group.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </div>
     </section>
   );
 }

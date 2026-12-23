@@ -10,6 +10,9 @@ import compilerOriginal from "../assets/compiler.jpg?as=metadata";
 import chessSrcSet from "../assets/chess.jpg?w=320;640&format=webp&withoutEnlargement&as=srcset";
 import chessFallback from "../assets/chess.jpg?w=640&format=webp&withoutEnlargement&as=metadata";
 import chessOriginal from "../assets/chess.jpg?as=metadata";
+import portraitSrcSet from "../assets/portrait.jpg?w=320;640&format=webp&withoutEnlargement&as=srcset";
+import portraitFallback from "../assets/portrait.jpg?w=640&format=webp&withoutEnlargement&as=metadata";
+import portraitOriginal from "../assets/portrait.jpg?as=metadata";
 
 export type CoverImage = {
   src: string;
@@ -37,3 +40,5 @@ export const covers = {
   compiler: cover(compilerSrcSet, compilerFallback, compilerOriginal),
   chess: cover(chessSrcSet, chessFallback, chessOriginal),
 } as const;
+
+export const portrait = cover(portraitSrcSet, portraitFallback, portraitOriginal);
