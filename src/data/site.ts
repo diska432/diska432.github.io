@@ -17,7 +17,7 @@ export const site = {
     years: '2022–2027',
   },
   links: {
-    linkedin: 'https://www.linkedin.com/in/iskander-dauletov/',
+    linkedin: 'https://www.linkedin.com/in/iskanderdauletov/',
     github: 'https://github.com/diska432',
     draftaid: 'https://draftaid.io/',
   },

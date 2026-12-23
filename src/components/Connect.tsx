@@ -29,7 +29,7 @@ export function Connect() {
         <li>
           <span>LinkedIn</span>
           <a href={site.links.linkedin} target="_blank" rel="noreferrer">
-            iskander-dauletov<span className="sr-only"> (opens in a new tab)</span>
+            Iskander Dauletov<span className="sr-only"> (opens in a new tab)</span>
           </a>
         </li>
         <li>
