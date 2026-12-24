@@ -8,7 +8,7 @@ export const site = {
   description:
     'Software engineer. Most recently at Google on voice-agent evaluation, after Cimento AI and DraftAid. University of Waterloo CS, seeking full-time roles for 2027.',
   url: 'https://diska432.github.io/',
-  availability: 'Seeking full-time roles for 2027',
+  availability: 'I am always interested to meet new people and hear about interesting opportunities',
   resume: `${withSlash}Resume.pdf`,
   ogImage: `${withSlash}og.png`,
   education: {

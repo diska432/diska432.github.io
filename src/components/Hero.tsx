@@ -60,8 +60,8 @@ export function Hero() {
             .
           </p>
           <div className="hero-actions">
-            <a className="btn btn-primary" data-magnetic="" href="#connect">
-              Get in touch
+            <a className="magnetic" data-magnetic="" href="#connect">
+              <span className="btn btn-primary">Get in touch</span>
             </a>
             <a className="btn btn-ghost" href={site.resume}>
               Résumé

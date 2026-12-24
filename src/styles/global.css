@@ -44,6 +44,12 @@ a {
   text-decoration: none;
 }
 
+a[href],
+a[href]:hover,
+a[href]:focus-visible {
+  cursor: pointer;
+}
+
 .brand,
 .topnav nav a,
 .lede a,
@@ -515,6 +521,15 @@ html[data-animate] .pen-path-2 {
   flex-wrap: wrap;
   gap: 0.75rem;
   margin-top: 1.15rem;
+}
+
+.magnetic {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  padding: 0.75rem;
+  margin: -0.75rem;
+  cursor: pointer;
 }
 
 .jobs {

@@ -5,7 +5,7 @@ export function Connect() {
   return (
     <section className="block" id="connect" data-sheet="04" data-sheet-name="04 Connect">
       <header className="block-head">
-        <h2 data-reveal="">Connect</h2>
+        <h2 data-reveal="">Let's connect</h2>
       </header>
       <p className="lede">{site.availability}.</p>
       <a className="email" href={`mailto:${site.email}`}>

@@ -52,18 +52,20 @@ function initSheet() {
 
 function initMagnetic() {
   if (!animate || window.matchMedia("(pointer: coarse)").matches) return;
-  document.querySelectorAll<HTMLElement>("[data-magnetic]").forEach((node) => {
-    node.addEventListener("pointermove", (event) => {
-      const rect = node.getBoundingClientRect();
+  document.querySelectorAll<HTMLElement>("[data-magnetic]").forEach((zone) => {
+    const button = zone.querySelector<HTMLElement>(".btn");
+    if (!button) return;
+    zone.addEventListener("pointermove", (event) => {
+      const rect = zone.getBoundingClientRect();
       const x = (event.clientX - rect.left - rect.width / 2) * 0.28;
       const y = (event.clientY - rect.top - rect.height / 2) * 0.4;
-      node.style.transform = `translate(${x}px, ${y}px)`;
+      button.style.transform = `translate(${x}px, ${y}px)`;
     });
     const reset = () => {
-      node.style.transform = "";
+      button.style.transform = "";
     };
-    node.addEventListener("pointerleave", reset);
-    node.addEventListener("blur", reset);
+    zone.addEventListener("pointerleave", reset);
+    zone.addEventListener("blur", reset);
   });
 }
 
