@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en" class="no-js" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Software engineer. Most recently at Google on voice-agent evaluation, after Cimento AI and DraftAid. University of Waterloo CS, seeking full-time roles for 2027." />
     <meta name="author" content="Iskander Dauletov" />
-    <meta name="theme-color" content="#FAFAF8" />
+    <meta name="theme-color" content="#0A0A0A" />
     <link rel="canonical" href="https://diska432.github.io/" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Iskander Dauletov — Software Engineer" />
@@ -21,11 +21,10 @@
     <script>
       (function () {
         document.documentElement.classList.remove("no-js");
-        var theme = "light";
+        var theme = "dark";
         try {
           var stored = localStorage.getItem("theme");
           if (stored === "light" || stored === "dark") theme = stored;
-          else if (matchMedia("(prefers-color-scheme: dark)").matches) theme = "dark";
         } catch (e) {}
         document.documentElement.dataset.theme = theme;
         var meta = document.querySelector('meta[name="theme-color"]');

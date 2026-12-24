@@ -22,8 +22,8 @@ export function TopNav() {
           className="theme-toggle"
           type="button"
           data-theme-toggle=""
-          aria-pressed="false"
-          aria-label="Switch to dark theme"
+          aria-pressed="true"
+          aria-label="Switch to light theme"
         >
           <span className="when-light">
             <Icon name="moon" />
