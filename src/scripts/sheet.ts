@@ -28,28 +28,6 @@ function initReveals() {
   });
 }
 
-function initSheet() {
-  const links = document.querySelectorAll<HTMLAnchorElement>("[data-sheet-link]");
-  const sections = document.querySelectorAll<HTMLElement>("[data-sheet]");
-  if (!links.length || !("IntersectionObserver" in window)) return;
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      const visible = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (!visible) return;
-      const id = (visible.target as HTMLElement).dataset.sheet;
-      links.forEach((link) => {
-        if (link.dataset.sheetLink === id) link.setAttribute("aria-current", "location");
-        else link.removeAttribute("aria-current");
-      });
-    },
-    { rootMargin: "-20% 0px -45% 0px", threshold: [0.15, 0.4, 0.7] },
-  );
-  sections.forEach((section) => observer.observe(section));
-}
-
 function initMagnetic() {
   if (!animate || window.matchMedia("(pointer: coarse)").matches) return;
   document.querySelectorAll<HTMLElement>("[data-magnetic]").forEach((zone) => {
@@ -136,7 +114,6 @@ function initTheme() {
 }
 
 initReveals();
-initSheet();
 initMagnetic();
 initCopy();
 initTheme();

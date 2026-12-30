@@ -51,36 +51,38 @@ a[href]:focus-visible {
 }
 
 .brand,
-.topnav nav a,
+.topnav nav a > span,
 .lede a,
 .job h3 a,
 .email,
-.channels a,
+.channels a {
+  padding: 0.06em 0.2em;
+  margin: -0.06em -0.2em;
+  border-radius: 0.2em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: color 100ms ease, background-color 100ms ease;
+}
+
+.brand:is(:hover, :focus-visible),
+.topnav nav a:is(:hover, :focus-visible) > span,
+.lede a:is(:hover, :focus-visible),
+.job h3 a:is(:hover, :focus-visible),
+.email:is(:hover, :focus-visible),
+.channels a:is(:hover, :focus-visible) {
+  background-color: var(--hover-bg);
+  color: var(--hover-ink);
+}
+
 .sheets a,
 .skip {
   text-decoration: none;
   transition: color 140ms ease, box-shadow 140ms ease;
 }
 
-.brand:hover,
-.brand:focus-visible,
-.topnav nav a:hover,
-.topnav nav a:focus-visible,
-.lede a:hover,
-.lede a:focus-visible,
-.email:hover,
-.email:focus-visible,
-.channels a:hover,
-.channels a:focus-visible,
 .sheets a:hover,
 .sheets a:focus-visible {
   color: color-mix(in oklab, var(--ink) 78%, var(--muted));
-  text-decoration: none;
-}
-
-.job h3 a:hover,
-.job h3 a:focus-visible {
-  color: color-mix(in oklab, var(--company-color, var(--ink)) 82%, var(--ink));
   text-decoration: none;
 }
 
@@ -169,17 +171,19 @@ main {
   white-space: nowrap;
 }
 
+.brand,
+.topnav nav a > span,
+.channels a {
+  padding-inline: 0.35em;
+  margin-inline: -0.35em;
+}
+
 .topnav nav a {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
   font-size: 0.92rem;
   text-decoration: none;
-}
-
-.topnav nav a[aria-current="location"] {
-  font-weight: 560;
-  box-shadow: inset 2px 0 0 var(--ink);
 }
 
 .theme-toggle {
@@ -353,8 +357,11 @@ html[data-animate] [data-reveal].is-in {
   border-color: var(--ink);
 }
 
-.btn-primary:hover {
-  background: color-mix(in oklab, var(--ink) 82%, var(--paper));
+.magnetic:is(:hover, :focus-visible) .btn-primary,
+a.btn:is(:hover, :focus-visible) {
+  background: var(--hover-bg);
+  border-color: var(--hover-bg);
+  color: var(--hover-ink);
 }
 
 .btn-ghost {
@@ -513,7 +520,14 @@ html[data-animate] .pen-path-2 {
 }
 
 .lede a {
+  /* Keep the right edge tight so the hover fill clears trailing punctuation. */
+  padding-inline: 0.12em 0.04em;
+  margin-inline: -0.12em -0.04em;
   font-weight: 560;
+}
+
+.lede a.company-link {
+  font-weight: inherit;
 }
 
 .hero-actions {
@@ -558,6 +572,8 @@ html[data-animate] .pen-path-2 {
 }
 
 .job h3 a {
+  padding-block: 0.16em;
+  margin-block: -0.16em;
   text-decoration: none;
 }
 
@@ -601,22 +617,27 @@ html[data-animate] .pen-path-2 {
   color: var(--company-color, var(--ink));
 }
 
+.google-wordmark span {
+  color: var(--brand);
+  transition: color 100ms ease;
+}
+
 .google-wordmark span:nth-child(1),
 .google-wordmark span:nth-child(4) {
-  color: #4285f4;
+  --brand: #4285f4;
 }
 
 .google-wordmark span:nth-child(2),
 .google-wordmark span:nth-child(6) {
-  color: #ea4335;
+  --brand: #ea4335;
 }
 
 .google-wordmark span:nth-child(3) {
-  color: #fbbc05;
+  --brand: #fbbc05;
 }
 
 .google-wordmark span:nth-child(5) {
-  color: #34a853;
+  --brand: #34a853;
 }
 
 :root[data-theme="dark"] .company-descartes {
@@ -625,6 +646,25 @@ html[data-animate] .pen-path-2 {
 
 :root[data-theme="dark"] .company-feroot {
   color: #a78bfa;
+}
+
+/* Darken brand colors so they stay readable on the beige hover. */
+:root a.company-link:is(:hover, :focus-visible) {
+  color: color-mix(in oklab, var(--company-color, var(--hover-ink)) 55%, var(--hover-ink));
+}
+
+:root a.company-link:is(:hover, :focus-visible) .google-wordmark span {
+  color: color-mix(in oklab, var(--brand) 55%, var(--hover-ink));
+}
+
+@supports (color: oklch(from red l c h)) {
+  :root a.company-link:is(:hover, :focus-visible) {
+    color: oklch(from var(--company-color, var(--hover-ink)) min(l, 0.46) min(c, 0.16) h);
+  }
+
+  :root a.company-link:is(:hover, :focus-visible) .google-wordmark span {
+    color: oklch(from var(--brand) min(l, 0.46) min(c, 0.16) h);
+  }
 }
 
 .job-dates,
@@ -866,13 +906,16 @@ html[data-animate] .pen-path-2 {
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--surface);
-  transition: opacity 160ms ease, border-color 160ms ease, filter 160ms ease;
+  transition: opacity 160ms ease, border-color 160ms ease, background-color 160ms ease;
 }
 
 .project:hover,
 .project:focus-visible {
-  border-color: color-mix(in oklab, var(--ink) 28%, transparent);
-  filter: brightness(1.06);
+  --muted: color-mix(in oklab, var(--hover-ink) 78%, var(--hover-bg));
+  --line: color-mix(in oklab, var(--hover-ink) 22%, transparent);
+  background: var(--hover-bg);
+  border-color: var(--hover-bg);
+  color: var(--hover-ink);
 }
 
 .projects:hover .project {
@@ -960,7 +1003,7 @@ html[data-animate] .pen-path-2 {
 
 .email {
   display: inline-block;
-  margin: 0.2rem 0 0;
+  margin-top: calc(0.2rem - 0.06em);
   font-family: var(--font-display);
   font-size: clamp(1.45rem, 3.2vw, 2.35rem);
   font-weight: 560;
@@ -1028,6 +1071,7 @@ html[data-animate] .pen-path-2 {
 }
 
 .channels a {
+  justify-self: start;
   text-decoration: none;
 }
 

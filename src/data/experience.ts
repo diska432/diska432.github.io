@@ -128,7 +128,7 @@ export const experience: Role[] = [
     order: 5,
     role: "Research Software Developer",
     company: "Smartnet",
-    companyUrl: "https://https://smartnet.kz/en.kz/",
+    companyUrl: "https://smartnet.kz/en/",
     color: "#61B021",
     logo: companyLogos.smartnet,
     logoScale: 0.8,

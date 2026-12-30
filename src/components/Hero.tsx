@@ -1,10 +1,19 @@
-import type { CSSProperties } from "react";
+import { Fragment, type CSSProperties } from "react";
+import { experience } from "../data/experience";
 import { portrait } from "../data/images";
 import { site } from "../data/site";
+import { cx } from "../lib/cx";
 import { GoogleWordmark } from "./GoogleWordmark";
 
-const companyStyle = (color: string): CSSProperties =>
-  ({ "--company-color": color }) as CSSProperties;
+const shortNames: Record<string, string> = {
+  descartes: "Descartes",
+  feroot: "Feroot",
+};
+
+const separator = (index: number) => {
+  if (index === experience.length - 1) return "";
+  return index === experience.length - 2 ? ", and " : ", ";
+};
 
 export function Hero() {
   return (
@@ -27,31 +36,24 @@ export function Hero() {
         <div className="hero-mast-copy">
           <h1 className="name">Iskander Dauletov</h1>
           <p className="lede">
-            Hi! I am a Computer Science student at the University of Waterloo. I have worked at <GoogleWordmark />,{" "}
-            <span className="company-link" style={companyStyle("#F97316")}>
-              Cimento AI
-            </span>
-            ,{" "}
-            <span className="company-link" style={companyStyle("#2563EB")}>
-              DraftAid
-            </span>
-            ,{" "}
-            <span className="company-link company-descartes" style={companyStyle("#134169")}>
-              Descartes
-            </span>
-            ,{" "}
-            <span className="company-link company-feroot" style={companyStyle("#420BAE")}>
-              Feroot
-            </span>
-            ,{" "}
-            <span className="company-link" style={companyStyle("#00A758")}>
-              Manulife
-            </span>
-            , and{" "}
-            <span className="company-link" style={companyStyle("#61B021")}>
-              Smartnet
-            </span>
-            . I am currently seeking full-time opportunities for 2027.
+            Hi! I am a Computer Science student at the University of Waterloo. I have worked at {experience.map((role, index) => (
+              <Fragment key={role.id}>
+                <a
+                  className={cx("company-link", {
+                    "company-descartes": role.id === "descartes",
+                    "company-feroot": role.id === "feroot",
+                  })}
+                  href={role.companyUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  style={role.color ? ({ "--company-color": role.color } as CSSProperties) : undefined}
+                >
+                  {role.wordmark === "google" ? <GoogleWordmark /> : (shortNames[role.id] ?? role.company)}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+                {separator(index)}
+              </Fragment>
+            ))}. I am currently seeking full-time opportunities for 2027.
             <br></br><br></br>In my free time, I play soccer, run, read, watch movies, TV shows, and anime.
             <br></br><br></br>Fun fact: I used to{" "}
             <a href="https://www.worlddancesport.org/Athletes/Iskander-Dauletov-828afd5a-eb2e-4b7f-b04b-a1d70147e42e#tab=general">

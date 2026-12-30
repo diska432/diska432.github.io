@@ -14,8 +14,8 @@ export function TopNav() {
       </a>
       <nav aria-label="Sections">
         {links.map((link) => (
-          <a key={link.id} href={link.href} data-sheet-link={link.id}>
-            {link.label}
+          <a key={link.id} href={link.href}>
+            <span>{link.label}</span>
           </a>
         ))}
         <button

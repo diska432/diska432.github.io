@@ -6,6 +6,8 @@
   --line: color-mix(in oklab, var(--ink) 12%, transparent);
   --grid: color-mix(in oklab, var(--ink) 4%, transparent);
   --surface: color-mix(in oklab, var(--ink) 2%, transparent);
+  --hover-bg: #eadbc0;
+  --hover-ink: #1a1a1a;
   --stamp-paper: #fafaf8;
   --stamp-line: color-mix(in oklab, #1a1a1a 16%, transparent);
   --font-display: "Archivo Variable", "Arial Narrow", sans-serif;
