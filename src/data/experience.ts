@@ -62,7 +62,7 @@ export const experience: Role[] = [
     badge: "YC W24",
     logo: companyLogos.draftaid,
     logoScale: 0.8,
-    dates: "May 2025 – Present",
+    dates: "May 2025 – Aug 2025",
     highlights: [
       "Implemented algorithms in C# for rendering 2D drawngs of 3D objects for 1M+ CAD parts to speed up drawing generation latency from 1 hour to 30 seconds for CAD software like Autodesk Inventor and Solidworks",
       "Built a RAG workflow to replace model reference of 2D fabrication drawings to speed up drawing generation by 97% via calculating similarity of drafts using their embeddings for training a custom ML model",
