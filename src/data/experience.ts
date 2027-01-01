@@ -64,7 +64,7 @@ export const experience: Role[] = [
     logoScale: 0.8,
     dates: "May 2025 – Aug 2025",
     highlights: [
-      "Implemented algorithms in C# for rendering 2D drawngs of 3D objects for 1M+ CAD parts to speed up drawing generation latency from 1 hour to 30 seconds for CAD software like Autodesk Inventor and Solidworks",
+      "Implemented algorithms in C# for rendering 2D drawngs of 3D objects for 100k+ CAD parts to speed up drawing generation latency from 1 hour to 30 seconds for CAD software like Autodesk Inventor and Solidworks",
       "Built a RAG workflow to replace model reference of 2D fabrication drawings to speed up drawing generation by 97% via calculating similarity of drafts using their embeddings for training a custom ML model",
       "Integrated CI/CD automation pipelines for E2E testing using GitHub Actions, AWS Lambda, EC2, and S3, improving operational reliability and saving 4+ hours of engineering time daily",
     ],
@@ -73,7 +73,7 @@ export const experience: Role[] = [
     id: "descartes",
     rev: "B",
     order: 2,
-    role: "Backend Developer",
+    role: "Full Stack Engineer",
     company: "Descartes Systems Group",
     companyUrl: "https://www.descartes.com/home",
     color: "#134169",
@@ -81,7 +81,7 @@ export const experience: Role[] = [
     logoScale: 0.72,
     dates: "Sep 2024 – Dec 2024",
     highlights: [
-      "Deployed a RAG-based search interface using LLMs to index 250+ services, increasing service discovery engagement by 43%",
+      "Deployed a RAG-based search interface using LLMs to index 250+ services, increasing service discovery engagement by 50%",
       "Maintained backward-compatible API evolution and reliability for logistic agents using MVC architecture, ensuring consistency and low-latency operations between 200+ buyers and wholesale suppliers",
       "Built a daily email pipeline so 1500+ users to receive real-time updates and insights",
     ],

@@ -4,7 +4,7 @@ const withSlash = base.endsWith('/') ? base : `${base}/`;
 export const site = {
   name: 'Iskander Dauletov',
   role: 'Software Engineer',
-  email: 'idauleto@uwaterloo.ca',
+  email: 'iskanderdauletov@gmail.com',
   description:
     'Software engineer. Most recently at Google on voice-agent evaluation, after Cimento AI and DraftAid. University of Waterloo CS, seeking full-time roles for 2027.',
   url: 'https://diska432.github.io/',
