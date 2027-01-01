@@ -941,7 +941,7 @@ html[data-animate] .pen-path-2 {
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--surface);
-  transition: opacity 160ms ease, border-color 160ms ease, background-color 160ms ease;
+  transition: border-color 160ms ease, background-color 160ms ease;
 }
 
 .project:hover,
@@ -951,15 +951,6 @@ html[data-animate] .pen-path-2 {
   background: var(--hover-bg);
   border-color: var(--hover-bg);
   color: var(--hover-ink);
-}
-
-.projects:hover .project {
-  opacity: 0.5;
-}
-
-.projects:hover .project:hover,
-.projects:focus-within .project:focus-within {
-  opacity: 1;
 }
 
 .plate {
