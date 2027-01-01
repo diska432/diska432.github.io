@@ -1,4 +1,3 @@
-import { Connect } from "./components/Connect";
 import { Experience } from "./components/Experience";
 import { Hero } from "./components/Hero";
 import { Projects } from "./components/Projects";
@@ -15,7 +14,6 @@ export function App() {
         <Hero />
         <Experience />
         <Projects />
-        <Connect />
       </main>
     </>
   );

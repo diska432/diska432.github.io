@@ -9,6 +9,7 @@ export type Project = {
   url: string;
   cover: CoverImage;
   coverAlt: string;
+  coverPosition?: "top";
   treatment: "photo" | "plate";
 };
 
@@ -34,8 +35,10 @@ export const projects: Project[] = [
     stack: ["Python", "FastAPI", "JavaScript"],
     url: "https://github.com/diska432/research-adapter",
     cover: covers.researchAdapter,
-    coverAlt: "Flat illustration of a person in a lab coat holding a glowing node in a network.",
-    treatment: "plate" as const,
+    coverAlt:
+      "The ResearchAdapter popup open over the paper Attention Is All You Need in Chrome's PDF viewer.",
+    coverPosition: "top" as const,
+    treatment: "photo" as const,
   },
   {
     id: "c-compiler",

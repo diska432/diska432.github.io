@@ -13,38 +13,32 @@ export function Experience() {
       <ol className="jobs">
         {experience.map((role) => (
           <li className="job" key={role.id}>
-            <div className="job-top">
-              <h3>
-                <a
-                  className={cx("company-link", {
-                    "company-descartes": role.id === "descartes",
-                    "company-feroot": role.id === "feroot",
-                  })}
-                  href={role.companyUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  style={role.color ? ({ "--company-color": role.color } as CSSProperties) : undefined}
-                >
-                  <span className="company-name">
-                    {role.wordmark === "google" ? <GoogleWordmark /> : role.company}
-                  </span>
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-                {role.badge && <span className="badge">{role.badge}</span>}
-              </h3>
-              <p className="job-dates">{role.dates}</p>
-            </div>
-            <div className="job-detail">
-              <div className="job-copy">
-                <p className="job-role">{role.role}</p>
-                <ul>
-                  {role.highlights.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-              <CompanyMark src={role.logo} scale={role.logoScale} />
-            </div>
+            <h3>
+              <a
+                className={cx("company-link", {
+                  "company-descartes": role.id === "descartes",
+                  "company-feroot": role.id === "feroot",
+                })}
+                href={role.companyUrl}
+                target="_blank"
+                rel="noreferrer"
+                style={role.color ? ({ "--company-color": role.color } as CSSProperties) : undefined}
+              >
+                <span className="company-name">
+                  {role.wordmark === "google" ? <GoogleWordmark /> : role.company}
+                </span>
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+              {role.badge && <span className="badge">{role.badge}</span>}
+            </h3>
+            <p className="job-dates">{role.dates}</p>
+            <p className="job-role">{role.role}</p>
+            <CompanyMark src={role.logo} scale={role.logoScale} />
+            <ul>
+              {role.highlights.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
           </li>
         ))}
       </ol>

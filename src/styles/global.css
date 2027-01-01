@@ -53,9 +53,7 @@ a[href]:focus-visible {
 .brand,
 .topnav nav a > span,
 .lede a,
-.job h3 a,
-.email,
-.channels a {
+.job h3 a {
   padding: 0.06em 0.2em;
   margin: -0.06em -0.2em;
   border-radius: 0.2em;
@@ -67,9 +65,7 @@ a[href]:focus-visible {
 .brand:is(:hover, :focus-visible),
 .topnav nav a:is(:hover, :focus-visible) > span,
 .lede a:is(:hover, :focus-visible),
-.job h3 a:is(:hover, :focus-visible),
-.email:is(:hover, :focus-visible),
-.channels a:is(:hover, :focus-visible) {
+.job h3 a:is(:hover, :focus-visible) {
   background-color: var(--hover-bg);
   color: var(--hover-ink);
 }
@@ -172,8 +168,7 @@ main {
 }
 
 .brand,
-.topnav nav a > span,
-.channels a {
+.topnav nav a > span {
   padding-inline: 0.35em;
   margin-inline: -0.35em;
 }
@@ -202,6 +197,37 @@ main {
 .theme-toggle .icon {
   width: 1.15rem;
   height: 1.15rem;
+}
+
+@media (max-width: 640px) {
+  .topnav {
+    height: 56px;
+    padding-block: 0;
+  }
+
+  .topnav nav {
+    flex-wrap: nowrap;
+    gap: 12px;
+    margin-left: auto;
+  }
+
+  .topnav nav a {
+    font-size: 14px;
+  }
+
+  .brand-last {
+    display: none;
+  }
+
+  .theme-toggle {
+    margin-right: -12px;
+  }
+}
+
+@media (max-width: 359px) {
+  .brand {
+    display: none;
+  }
 }
 
 main:focus {
@@ -259,6 +285,12 @@ main:focus {
   position: relative;
   padding-block: clamp(3.5rem, 8vw, 5.5rem);
   scroll-margin-top: 4.5rem;
+}
+
+@media (max-width: 640px) {
+  .block {
+    scroll-margin-top: 56px;
+  }
 }
 
 .block-head {
@@ -357,7 +389,6 @@ html[data-animate] [data-reveal].is-in {
   border-color: var(--ink);
 }
 
-.magnetic:is(:hover, :focus-visible) .btn-primary,
 a.btn:is(:hover, :focus-visible) {
   background: var(--hover-bg);
   border-color: var(--hover-bg);
@@ -366,10 +397,6 @@ a.btn:is(:hover, :focus-visible) {
 
 .btn-ghost {
   border-color: color-mix(in oklab, var(--ink) 18%, transparent);
-}
-
-.btn-ghost:hover {
-  background: var(--surface);
 }
 
 .icon {
@@ -384,12 +411,13 @@ a.btn:is(:hover, :focus-visible) {
 
 .hero-mast {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas:
-    "role"
-    "aside"
-    "copy";
-  gap: 0.85rem 2rem;
+    "role aside"
+    "name aside"
+    "copy copy";
+  grid-template-rows: auto 1fr auto;
+  gap: 0.85rem 16px;
 }
 
 .hero-role {
@@ -420,8 +448,8 @@ a.btn:is(:hover, :focus-visible) {
 
 .portrait {
   margin: 0;
-  width: 10.5rem;
-  height: 13.5rem;
+  width: 96px;
+  height: 123px;
   overflow: hidden;
   border: 1px solid var(--stamp-line);
   border-radius: 50%;
@@ -441,10 +469,12 @@ a.btn:is(:hover, :focus-visible) {
 
 @media (min-width: 720px) {
   .hero-mast {
-    grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
       "role aside"
+      "name aside"
       "copy aside";
+    grid-template-rows: auto auto 1fr;
+    column-gap: 32px;
     align-items: start;
   }
 
@@ -459,6 +489,7 @@ a.btn:is(:hover, :focus-visible) {
 }
 
 .name {
+  grid-area: name;
   margin: 0;
   font-size: clamp(2.75rem, 7vw, 4.75rem);
   font-stretch: 108%;
@@ -519,6 +550,10 @@ html[data-animate] .pen-path-2 {
   line-height: 1.5;
 }
 
+.hero .lede {
+  margin-top: 0.3rem;
+}
+
 .lede a {
   /* Keep the right edge tight so the hover fill clears trailing punctuation. */
   padding-inline: 0.12em 0.04em;
@@ -537,15 +572,6 @@ html[data-animate] .pen-path-2 {
   margin-top: 1.15rem;
 }
 
-.magnetic {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  padding: 0.75rem;
-  margin: -0.75rem;
-  cursor: pointer;
-}
-
 .jobs {
   list-style: none;
   margin: 0;
@@ -555,47 +581,45 @@ html[data-animate] .pen-path-2 {
   gap: 3rem;
 }
 
-.job-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem 1.5rem;
+.job {
+  --mark-size: 7.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--mark-size);
+  grid-template-areas:
+    "company dates"
+    "role logo"
+    "copy logo";
+  grid-template-rows: auto auto 1fr;
+  column-gap: 1.75rem;
 }
 
 .job h3 {
+  grid-area: company;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
+  align-self: baseline;
   gap: 0.35rem 0.15rem;
   margin: 0;
   font-size: clamp(1.45rem, 2.4vw, 1.9rem);
 }
 
 .job h3 a {
+  min-width: 0;
   padding-block: 0.16em;
   margin-block: -0.16em;
   text-decoration: none;
 }
 
-.job-detail {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: 1.75rem;
-  align-items: start;
-  margin-top: 1.15rem;
-}
-
-.job-copy {
-  min-width: 0;
-}
-
 .company-mark {
+  grid-area: logo;
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  width: 7.5rem;
-  height: 7.5rem;
+  width: var(--mark-size);
+  height: var(--mark-size);
+  margin: 1.15rem 0 0;
   overflow: hidden;
   border: 1px solid var(--stamp-line);
   border-radius: 50%;
@@ -604,8 +628,8 @@ html[data-animate] .pen-path-2 {
 
 .company-mark img {
   display: block;
-  width: calc(5.35rem * var(--mark-scale, 1));
-  height: calc(5.35rem * var(--mark-scale, 1));
+  width: calc(var(--mark-size) * 0.713 * var(--mark-scale, 1));
+  height: calc(var(--mark-size) * 0.713 * var(--mark-scale, 1));
   object-fit: contain;
 }
 
@@ -674,26 +698,34 @@ html[data-animate] .pen-path-2 {
 }
 
 .job-dates {
+  grid-area: dates;
+  justify-self: end;
+  align-self: baseline;
   font-family: var(--font-mono);
   font-size: 0.78rem;
   white-space: nowrap;
 }
 
 .job-role {
-  margin-top: 0;
+  grid-area: role;
+  margin-top: 1.15rem;
 }
 
 .job ul {
+  grid-area: copy;
   list-style: none;
   margin: 0.9rem 0 0;
   padding: 0;
-  max-width: none;
 }
 
 .job li {
   position: relative;
   margin-top: 0.65rem;
   padding-left: 1rem;
+}
+
+.job li:first-child {
+  margin-top: 0;
 }
 
 .job li::before {
@@ -707,28 +739,30 @@ html[data-animate] .pen-path-2 {
 }
 
 @media (max-width: 640px) {
-  .job-top {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.25rem;
-  }
-
-  .job-detail {
-    column-gap: 0.9rem;
+  .job {
+    --mark-size: 4rem;
+    grid-template-areas:
+      "company logo"
+      "dates logo"
+      "role logo"
+      "copy copy";
+    grid-template-rows: auto;
+    column-gap: 1rem;
   }
 
   .job-dates {
+    justify-self: start;
+    margin-top: 0.25rem;
     white-space: normal;
   }
 
-  .company-mark {
-    width: 5rem;
-    height: 5rem;
+  .job-role {
+    margin-top: 0.35rem;
   }
 
-  .company-mark img {
-    width: calc(3.55rem * var(--mark-scale, 1));
-    height: calc(3.55rem * var(--mark-scale, 1));
+  .company-mark {
+    margin: 0;
+    align-self: center;
   }
 }
 
@@ -805,6 +839,7 @@ html[data-animate] .pen-path-2 {
 
 .badge {
   display: inline-block;
+  flex-shrink: 0;
   margin-left: 0.4rem;
   padding: 0.05rem 0.3rem;
   border: 1px solid var(--line);
@@ -1001,80 +1036,6 @@ html[data-animate] .pen-path-2 {
   margin-bottom: 0.2rem;
 }
 
-.email {
-  display: inline-block;
-  margin-top: calc(0.2rem - 0.06em);
-  font-family: var(--font-display);
-  font-size: clamp(1.45rem, 3.2vw, 2.35rem);
-  font-weight: 560;
-  font-stretch: 108%;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-  text-decoration: none;
-  text-wrap: balance;
-}
-
-.copy {
-  margin-top: 0.85rem;
-}
-
-.icon-swap {
-  position: relative;
-  width: 1.05rem;
-  height: 1.05rem;
-}
-
-.icon-swap .icon {
-  position: absolute;
-  inset: 0;
-  transition: opacity 280ms ease, filter 280ms ease;
-}
-
-.icon-check {
-  opacity: 0;
-  filter: blur(4px);
-}
-
-.copy[data-state="copied"] .icon-copy {
-  opacity: 0;
-  filter: blur(4px);
-}
-
-.copy[data-state="copied"] .icon-check {
-  opacity: 1;
-  filter: blur(0);
-}
-
-.channels {
-  list-style: none;
-  margin: 1.5rem 0 0;
-  padding: 0;
-  max-width: 28rem;
-  border-top: 1px solid var(--ink);
-}
-
-.channels li {
-  display: grid;
-  grid-template-columns: 6.5rem 1fr;
-  gap: 0.75rem;
-  align-items: center;
-  min-height: 48px;
-  border-bottom: 1px solid var(--line);
-}
-
-.channels span {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.channels a {
-  justify-self: start;
-  text-decoration: none;
-}
-
 .dock {
   position: fixed;
   right: 1rem;
@@ -1266,6 +1227,16 @@ html[data-animate] .pen-path-2 {
   .name {
     font-stretch: 100%;
     font-size: clamp(2.35rem, 12cqi, 3.6rem);
+  }
+
+  .hero-actions {
+    gap: 8px;
+  }
+
+  .hero-actions .btn {
+    flex: 1 1 auto;
+    padding-inline: 0;
+    letter-spacing: 0.04em;
   }
 }
 

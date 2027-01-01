@@ -19,11 +19,12 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           src={project.cover.src}
           srcSet={project.cover.srcSet}
           alt={project.coverAlt}
-          sizes="(min-width: 900px) 260px, 50vw"
+          sizes="(min-width: 1100px) 336px, (min-width: 720px) 50vw, 100vw"
           loading={index === 0 ? "eager" : "lazy"}
           decoding="async"
           width={project.cover.width}
           height={project.cover.height}
+          style={project.coverPosition ? { objectPosition: project.coverPosition } : undefined}
         />
       </div>
       <div className="project-body">

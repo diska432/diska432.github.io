@@ -28,52 +28,6 @@ function initReveals() {
   });
 }
 
-function initMagnetic() {
-  if (!animate || window.matchMedia("(pointer: coarse)").matches) return;
-  document.querySelectorAll<HTMLElement>("[data-magnetic]").forEach((zone) => {
-    const button = zone.querySelector<HTMLElement>(".btn");
-    if (!button) return;
-    zone.addEventListener("pointermove", (event) => {
-      const rect = zone.getBoundingClientRect();
-      const x = (event.clientX - rect.left - rect.width / 2) * 0.28;
-      const y = (event.clientY - rect.top - rect.height / 2) * 0.4;
-      button.style.transform = `translate(${x}px, ${y}px)`;
-    });
-    const reset = () => {
-      button.style.transform = "";
-    };
-    zone.addEventListener("pointerleave", reset);
-    zone.addEventListener("blur", reset);
-  });
-}
-
-function initCopy() {
-  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((button) => {
-    const label = button.querySelector<HTMLElement>("[data-copy-label]");
-    const status = button.querySelector<HTMLElement>("[data-copy-status]");
-    const idle = label?.textContent ?? "Copy email";
-    let timer = 0;
-    button.addEventListener("click", async () => {
-      const value = button.dataset.copy ?? "";
-      try {
-        await navigator.clipboard.writeText(value);
-      } catch {
-        if (status) status.textContent = "Could not copy. Select the address instead.";
-        return;
-      }
-      button.dataset.state = "copied";
-      if (label) label.textContent = "Copied";
-      if (status) status.textContent = "Email copied.";
-      window.clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        delete button.dataset.state;
-        if (label) label.textContent = idle;
-        if (status) status.textContent = "";
-      }, 1800);
-    });
-  });
-}
-
 function initTheme() {
   const button = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
   const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
@@ -114,6 +68,4 @@ function initTheme() {
 }
 
 initReveals();
-initMagnetic();
-initCopy();
 initTheme();

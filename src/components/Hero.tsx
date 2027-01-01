@@ -26,15 +26,15 @@ export function Hero() {
               src={portrait.src}
               srcSet={portrait.srcSet}
               alt="Iskander Dauletov standing in a LEGO store"
-              sizes="(min-width: 720px) 240px, 168px"
+              sizes="(min-width: 720px) 240px, 197px"
               width={portrait.width}
               height={portrait.height}
               decoding="async"
             />
           </figure>
         </div>
+        <h1 className="name">Iskander Dauletov</h1>
         <div className="hero-mast-copy">
-          <h1 className="name">Iskander Dauletov</h1>
           <p className="lede">
             Hi! I am a Computer Science student at the University of Waterloo. I have worked at {experience.map((role, index) => (
               <Fragment key={role.id}>
@@ -53,7 +53,7 @@ export function Hero() {
                 </a>
                 {separator(index)}
               </Fragment>
-            ))}. I am currently seeking full-time opportunities for 2027.
+            ))}. I am curious about backend systems, ML pipelines, AI Agents, full stack applications and graphics. I am currently seeking full-time opportunities for 2027.
             <br></br><br></br>In my free time, I play soccer, run, read, watch movies, TV shows, and anime.
             <br></br><br></br>Fun fact: I used to{" "}
             <a href="https://www.worlddancesport.org/Athletes/Iskander-Dauletov-828afd5a-eb2e-4b7f-b04b-a1d70147e42e#tab=general">
@@ -62,11 +62,17 @@ export function Hero() {
             .
           </p>
           <div className="hero-actions">
-            <a className="magnetic" data-magnetic="" href="#connect">
-              <span className="btn btn-primary">Get in touch</span>
-            </a>
-            <a className="btn btn-ghost" href={site.resume}>
+            <a className="btn btn-primary" href={site.resume}>
               Résumé
+            </a>
+            <a className="btn btn-ghost" href={site.links.linkedin} target="_blank" rel="noreferrer">
+              LinkedIn<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            <a className="btn btn-ghost" href={site.links.github} target="_blank" rel="noreferrer">
+              GitHub<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            <a className="btn btn-ghost" href={`mailto:${site.email}`}>
+              Email
             </a>
           </div>
         </div>

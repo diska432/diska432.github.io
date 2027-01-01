@@ -1,4 +1,4 @@
-type IconName = "copy" | "check" | "arrow" | "sun" | "moon";
+type IconName = "arrow" | "sun" | "moon";
 
 type IconProps = {
   name: IconName;
@@ -17,13 +17,6 @@ export function Icon({ name, className = "icon" }: IconProps) {
       strokeLinecap="round"
       strokeLinejoin="round"
     >
-      {name === "copy" && (
-        <>
-          <rect x="9" y="9" width="11" height="11" />
-          <path d="M5 15V5h10" />
-        </>
-      )}
-      {name === "check" && <path d="M5 12.5 9.5 17 19 7" />}
       {name === "arrow" && <path d="M6 18 18 6M9 6h9v9" />}
       {name === "moon" && <path d="M15.5 4.2A7.5 7.5 0 1 0 19.8 15 6 6 0 0 1 15.5 4.2Z" />}
       {name === "sun" && (

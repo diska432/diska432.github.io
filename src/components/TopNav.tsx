@@ -3,14 +3,13 @@ import { Icon } from "./Icon";
 const links = [
   { id: "02", href: "#experience", label: "Experience" },
   { id: "03", href: "#projects", label: "Projects" },
-  { id: "04", href: "#connect", label: "Contact" },
 ];
 
 export function TopNav() {
   return (
     <header className="topnav">
       <a className="brand" href="#intro">
-        Iskander Dauletov
+        Iskander<span className="brand-last"> Dauletov</span>
       </a>
       <nav aria-label="Sections">
         {links.map((link) => (
